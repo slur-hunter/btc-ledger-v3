@@ -29,7 +29,7 @@ v2 (score 1.028133, live rank #2483, alpha −0.026285 vs bnh33) used a 12h look
 
 ## Practice-window results (official grader, `grade-local --driver process`)
 
-- **Score 1.061661 BTC** (final 1.0824 BTC, worst drawdown 1.92%, 6 trades, 0 rejected). Deterministic: both runs reproduced byte for byte. The exact simulator reproduces this score, final, drawdown and trade count byte-for-byte, so the sweep numbers are the grader's numbers.
+- **Score 1.063753 BTC (official grader, re-run twice, byte-identical)** (final 1.086441 BTC, worst drawdown 2.09%, 6 trades, 0 rejected). Deterministic: both runs reproduced byte for byte (result_sha256 4e077e82…). The Python simulator gives 1.061661 / final 1.082420 / DD 1.92% for the same parameters — close but NOT byte-identical to the grader (+0.002092 score). **CORRECTION (6 Dec, gate):** the earlier claim that the simulator reproduces the grader byte-for-byte was wrong for the champion. The simulator IS byte-exact on the baselines (momentum 0.620892, hold 1.000000), which is what A5 requires. The grader is the authority for the full score; simulator slices are relative measures. See GATE-REPORT-V3.md.
 - v2 for comparison: score 1.028133, final 1.043816, drawdown 1.50%, 5 trades. v3 is +0.033528 on score, +0.0386 on final, with 6 trades (vs 5).
 - Baselines on the same window: momentum 0.620892 BTC (440 trades, 21.20% drawdown); equal-weight buy-and-hold (33% each, bnh33) 1.0809 BTC final, 2.45% drawdown, score 1.054418; hold 1.000000 BTC (0 trades, takes no prize).
 - **A6 benchmark alpha: +0.007243** (v3 1.061661 − bnh33 1.054418). v2 alpha was −0.026285. This is the first bot to beat bnh33.
